@@ -306,6 +306,7 @@ $lang['composed_from'] = 'Съставен от:';
 $lang['schiffer_replace'] = 'Шифър (заменя подписа)';
 $lang['download_print_copy'] = 'Свали/Принтирай Копие';
 $lang['download_print_original'] = 'Свали/Принтирай Оригинал';
+$lang['inv_link_for_client'] = 'Линк за клиента';
 $lang['original_txt'] = 'Оригинал';
 $lang['copy_txt'] = 'Копие';
 $lang['confirm_delete_invoice'] = 'Сигурен ли сте, че искате да изтриете тази фактура?';

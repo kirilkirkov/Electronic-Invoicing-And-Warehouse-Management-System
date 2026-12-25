@@ -19,6 +19,9 @@
     <a href="<?= base_url('user/' . $invType . '/print/original/' . $invNum) ?>" target="_blank" class="btn btn-blue" style="position: relative;">
         <?= lang('download_print_original') ?> 
     </a>
+    <a href="<?= $acceptUrl ?>" target="_blank" class="btn btn-blue" style="position: relative;">
+        <?= lang('inv_link_for_client') ?>
+    </a>
 </div> 
 <?php $origin = 'original'; ?>
 <div class="view-container">

@@ -3,6 +3,9 @@
 class PublicModel extends CI_Model
 {
 
+    // invoices with these statuses can be accepted or refused by the client
+    const WAITING_STATUSES = array('issued', 'sended');
+
     public function __construct()
     {
         parent::__construct();
@@ -229,20 +232,60 @@ class PublicModel extends CI_Model
         return $result['value'];
     }
 
+    /*
+     * The client opens the invoice without login
+     * so USER_ID and SELECTED_COMPANY_ID are not defined here
+     */
+
     public function getInvoiceForAccept($userId, $uniqid)
     {
-        $this->db->select('inv_type, inv_number');
         $this->db->where('for_user', $userId);
         $this->db->where('uniqid', $uniqid);
+        $this->db->where('is_deleted', 0);
         $this->db->limit(1);
         $result = $this->db->get('invoices');
+        $invoice = $result->row_array();
+        if (empty($invoice)) {
+            return null;
+        }
+        $invoice['items'] = $this->db->where('for_invoice', $invoice['id'])->order_by('position', 'asc')->get('invoices_items')->result_array();
+        $invoice['client'] = $this->db->where('for_invoice', $invoice['id'])->get('invoices_clients')->row_array();
+        $invoice['firm'] = $this->db->where('for_invoice', $invoice['id'])->get('invoices_firms')->row_array();
+        $invoice['translation'] = $this->db->where('for_invoice', $invoice['id'])->get('invoices_translations')->row_array();
+        return $invoice;
+    }
+
+    public function getFirmForAccept($firmId)
+    {
+        $this->db->select('id, show_logo');
+        $this->db->where('id', $firmId);
+        $result = $this->db->get('firms_users');
         return $result->row_array();
+    }
+
+    /*
+     * Returns false if the invoice already has an answer, is canceled or is a draft
+     */
+
+    public function answerInvoice($invId, $status)
+    {
+        $this->db->where('id', $invId);
+        $this->db->where_in('status', self::WAITING_STATUSES);
+        if (!$this->db->update('invoices', array('status' => $status))) {
+            log_message('error', print_r($this->db->error(), true));
+            return false;
+        }
+        return $this->db->affected_rows() > 0;
     }
 
     public function setInvoiceLog($invId, $action, $info = '')
     {
-        $result = $this->db->query("INSERT DELAYED INTO invoices_logs (invoice_id, action, info, time) VALUES ($invId, '$action', '" . $this->db->escape_str($info) . "', " . time() . ")");
-        if ($result != true) {
+        if (!$this->db->insert('invoices_logs', array(
+                    'invoice_id' => $invId,
+                    'action' => $action,
+                    'info' => mb_substr($info, 0, 500),
+                    'time' => time()
+                ))) {
             log_message('error', print_r($this->db->error(), true));
         }
     }

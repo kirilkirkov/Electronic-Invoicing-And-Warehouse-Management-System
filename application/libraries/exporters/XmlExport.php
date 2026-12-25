@@ -12,6 +12,7 @@ class XmlExport
     private $from;
     private $to;
     private $invReadableTypes;
+    private $CI;
 
     public function __construct()
     {

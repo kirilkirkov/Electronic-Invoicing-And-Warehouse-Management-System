@@ -20,6 +20,9 @@ A robust and versatile system for managing electronic invoices and warehouse ope
 - **CodeIgniter:** 3.1.13
 - **Bootstrap:** 3.3.7
 
+### Supported PHP Versions
+PHP 7.4, 8.0, 8.1, 8.2, 8.3, 8.4, 8.5 and 8.6.
+
 ## Installation
 1. Import `database.sql` to your MySQL database.
 2. Set the database, username, and password in `application/config/database.php`.
@@ -41,6 +44,18 @@ $config['base_url'] = defined('BASE_URL') ? BASE_URL : 'https://your-website.com
 
 ## Download as WordPress Plugin
 <a href="https://wordpress.org/plugins/kirilkirkov-pdf-invoice-manager/">Available for integration with WordPress as a plugin.</a>
+
+## See also
+<table>
+<tbody>
+<tr>
+<td width="96" align="center"><a href="https://github.com/dbdron-app/dbdron"><img src="https://raw.githubusercontent.com/dbdron-app/dbdron/main/assets/icon.png" width="72" alt="DBDron app icon"></a></td>
+<td><a href="https://github.com/dbdron-app/dbdron"><b>DBDron: free database client for Mac</b></a><br>
+Open your shop's MySQL database in a fast, native app. Browse tables, edit rows and write SQL with autocomplete. Works with PostgreSQL, SQLite, Redis, MongoDB and more, too.<br>
+<a href="https://github.com/dbdron-app/dbdron#install-dbdron-on-your-mac"><b>Download for macOS</b></a></td>
+</tr>
+</tbody>
+</table>
 
 ## Screenshots
 - **PDF Invoice:** ![alt text](https://raw.githubusercontent.com/kirilkirkov/ei/master/design/user/design_of_invoice.png)

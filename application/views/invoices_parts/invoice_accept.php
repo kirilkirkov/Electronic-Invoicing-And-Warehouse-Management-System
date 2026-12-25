@@ -28,8 +28,9 @@
                 <?php include $templateFile; ?>
             </div>
         </div>
-        <?php if ($invoice['status'] != 'accepted' && $invoice['status'] != 'refused') { ?>
+        <?php if ($canAnswer) { ?>
             <form method="POST" action="" id="invReceiveAction">
+                <input type="hidden" name="<?= $this->security->get_csrf_token_name() ?>" value="<?= $this->security->get_csrf_hash() ?>">
                 <input type="hidden" name="action" value="">
                 <div class="row">
                     <div class="col-sm-6">
@@ -47,7 +48,7 @@
                     </div>
                 </div>
             </form>
-        <?php } if ($invoice['status'] == 'accepted' || $invoice['status'] == 'refused') { ?>
+        <?php } else { ?>
             <div class="status-label <?= $invoice['status'] == 'accepted' ? 'bg-success' : 'bg-danger' ?>">
                 <?= lang('status_' . $invoice['status']) ?>
             </div>

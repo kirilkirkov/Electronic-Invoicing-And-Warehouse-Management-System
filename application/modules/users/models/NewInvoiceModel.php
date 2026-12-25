@@ -164,7 +164,7 @@ class NewInvoiceModel extends CI_Model
             'composed' => htmlspecialchars(trim($composedFrom)),
             'schiffer' => htmlspecialchars(trim($schiffer)),
             'created' => time(),
-            'uniqid' => USER_ID . 'u' . uniqid()
+            'uniqid' => $this->newAcceptCode()
         );
         $this->db->trans_begin();
         if (!$this->db->insert('invoices', $insertArray)) {
@@ -571,6 +571,30 @@ class NewInvoiceModel extends CI_Model
         $translation = $result->row_array();
         $arr['translation'] = $translation;
         return $arr;
+    }
+
+    private function newAcceptCode()
+    {
+        return USER_ID . 'u' . bin2hex(random_bytes(16));
+    }
+
+    /*
+     * This code opens the invoice for the client without login
+     * Older invoices have a time based code that can be guessed, they get a new one here
+     */
+
+    public function getAcceptCode($invoice)
+    {
+        if (preg_match('/^\d+u[0-9a-f]{32}\z/', $invoice['uniqid'])) {
+            return $invoice['uniqid'];
+        }
+        $code = $this->newAcceptCode();
+        $this->db->where('id', $invoice['id']);
+        $this->db->where('for_user', USER_ID);
+        if (!$this->db->update('invoices', array('uniqid' => $code))) {
+            log_message('error', print_r($this->db->error(), true));
+        }
+        return $code;
     }
 
     public function getActionHistory($invoiceId)

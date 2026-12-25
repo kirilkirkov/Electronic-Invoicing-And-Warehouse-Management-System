@@ -11,6 +11,7 @@ class HtmlToPdf
 
     private $num;
     private $type;
+    private $pageTranslation;
 
     public function generatePdf(
     $html, $left_right = null, $top_bot = null, $dpi = null, $size = null, $extra_params = null

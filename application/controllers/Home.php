@@ -50,33 +50,29 @@ class Home extends MY_Controller
     {
         $data = array();
 
-        $arr = explode('u', $uniqid);
-        if (!isset($arr[0]) || !is_numeric($arr[0])) {
+        // old codes are time based and can be guessed, see NewInvoiceModel::getAcceptCode()
+        if (!preg_match('/^(\d+)u[0-9a-f]{32}\z/', $uniqid, $match)) {
             show_404();
         }
 
-        $userId = $arr[0];
-        $row = $this->PublicModel->getInvoiceForAccept($userId, $uniqid);
-        if (empty($row)) {
+        $userId = $match[1];
+        $invoice = $this->PublicModel->getInvoiceForAccept($userId, $uniqid);
+        if (empty($invoice)) {
             log_message('error', 'Try to accept not available invoice with uniqid - ' . $uniqid);
             show_404();
         }
 
-        $invoice = modules::run('users/invoices/invoiceview/getInvoiceByNumber', $row['inv_type'], $row['inv_number']);
-        if ($invoice == null) {
-            show_404();
-        }
-
         if (isset($_POST['action']) && ($_POST['action'] == 'accepted' || $_POST['action'] == 'refused')) {
-            modules::run('users/invoices/invoices/changeInvoiceStatus', $invoice['id'], $_POST['action']);
             if ($_POST['action'] == 'accepted') {
                 $action = 'accepted';
                 $info = '';
             } else {
                 $action = 'refused';
-                $info = $_POST['refuse_reason'];
+                $info = (string) $this->input->post('refuse_reason');
             }
-            $this->PublicModel->setInvoiceLog($invoice['id'], $action, $info);
+            if ($this->PublicModel->answerInvoice($invoice['id'], $action)) {
+                $this->PublicModel->setInvoiceLog($invoice['id'], $action, $info);
+            }
             redirect(base_url('accept/invoice/' . $invoice['uniqid']));
         }
 
@@ -94,6 +90,8 @@ class Home extends MY_Controller
         }
         $data['templateFile'] = $templateFile;
         $data['invoice'] = $invoice;
+        $data['firmInfo'] = $this->PublicModel->getFirmForAccept($invoice['for_company']);
+        $data['canAnswer'] = in_array($invoice['status'], PublicModel::WAITING_STATUSES);
         $data['origin'] = 'original';
         $this->load->view('parts/invaccept/header');
         $this->load->view('invoices_parts/invoice_accept', $data);

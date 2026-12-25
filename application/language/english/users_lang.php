@@ -306,6 +306,7 @@ $lang['composed_from'] = 'Composed from:';
 $lang['schiffer_replace'] = 'Schiffer (replaces signature)';
 $lang['download_print_copy'] = 'Download/Print Copy';
 $lang['download_print_original'] = 'Download/Print Original';
+$lang['inv_link_for_client'] = 'Link for the client';
 $lang['original_txt'] = 'Original';
 $lang['copy_txt'] = 'Copy';
 $lang['confirm_delete_invoice'] = 'Are you sure want to delete this invoice? This will be permanently!';

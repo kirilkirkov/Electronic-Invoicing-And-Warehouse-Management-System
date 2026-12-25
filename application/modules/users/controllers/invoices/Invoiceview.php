@@ -42,6 +42,7 @@ class Invoiceview extends USER_Controller
             show_error(lang('no_template_file'));
         }
         $data['actionHistory'] = $this->NewInvoiceModel->getActionHistory($invoice['id']);
+        $data['acceptUrl'] = base_url('accept/invoice/' . $this->NewInvoiceModel->getAcceptCode($invoice));
         $data['invoice'] = $invoice;
         $data['templateFile'] = $templateFile;
         $data['invType'] = $invType;

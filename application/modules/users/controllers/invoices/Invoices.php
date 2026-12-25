@@ -98,9 +98,4 @@ class Invoices extends USER_Controller
         }
     }
 
-    public function changeInvoiceStatus($invoiceId, $toStatus)
-    {
-        $this->InvoicesModel->updateInvoicePaymentStatus($invoiceId, $toStatus);
-    }
-
 }
