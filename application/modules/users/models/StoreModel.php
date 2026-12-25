@@ -440,6 +440,7 @@ class StoreModel extends CI_Model
     public function setNewMovementLanguage($post)
     {
         unset($post['addNewMovementTranslation']);
+        $post = html_escape($post);
         $post['for_user'] = USER_ID;
         if (!$this->db->insert('movements_languages', $post)) {
             log_message('error', print_r($this->db->error(), true));

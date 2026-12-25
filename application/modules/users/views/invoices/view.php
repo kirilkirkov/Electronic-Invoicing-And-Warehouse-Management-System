@@ -36,7 +36,7 @@ if (!empty($actionHistory)) {
             <?php foreach ($actionHistory as $action) { ?> 
                 <tr>
                     <td><?= lang('status_' . $action['action']) ?></td>
-                    <td><?= $action['info'] ?></td>
+                    <td><?= html_escape($action['info']) ?></td>
                     <td><?= date('d.m.Y', $action['time']) ?></td>
                 </tr> 
             <?php } ?>

@@ -150,6 +150,7 @@ class ProtocolsModel extends CI_Model
     public function setNewProtocolLanguage($post)
     {
         unset($post['addNewProtocolTranslation']);
+        $post = html_escape($post);
         $post['for_user'] = USER_ID;
         if (!$this->db->insert('protocols_languages', $post)) {
             log_message('error', print_r($this->db->error(), true));

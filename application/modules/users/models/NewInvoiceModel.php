@@ -70,6 +70,7 @@ class NewInvoiceModel extends CI_Model
     public function setNewInvoiceLanguage($post)
     {
         unset($post['addNewInvoiceLanguage']);
+        $post = html_escape($post);
         $post['for_user'] = USER_ID;
         if (!$this->db->insert('invoices_languages', $post)) {
             log_message('error', print_r($this->db->error(), true));
